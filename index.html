@@ -1,94 +1,510 @@
 <!DOCTYPE html>
+<!--
+    DOCTYPE le dice al navegador qué tipo de documento es este.
+    "html" significa que es una página web moderna (HTML5).
+    Sin esta línea, el navegador podría mostrar la página de forma incorrecta.
+-->
+
 <html lang="es">
+<!--
+    <html> es la etiqueta raíz: todo el contenido de la página va adentro de ella.
+    lang="es" le indica al navegador que el idioma de la página es español.
+    Las etiquetas HTML siempre se abren <etiqueta> y se cierran </etiqueta>.
+-->
+
 <head>
+    <!--
+        <head> es la "cabecera" del documento.
+        El contenido de esta sección NO se muestra en pantalla.
+        Aquí se pone información de configuración sobre la página.
+    -->
+
     <meta charset="UTF-8">
+    <!--
+        <meta> son etiquetas de configuración sin contenido visible.
+        charset="UTF-8" le dice al navegador qué sistema de caracteres usar.
+        UTF-8 permite mostrar correctamente tildes, ñ, y otros caracteres especiales.
+    -->
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!--
+        Esta línea hace que la página se adapte al tamaño de la pantalla.
+        Sin esto, en un celular la página se vería muy pequeña o mal proporcionada.
+        width=device-width: el ancho de la página = el ancho del dispositivo.
+        initial-scale=1.0: que no haga zoom automático al cargar.
+    -->
+
     <title>Sitio Simple - Implementación 1 (HTML + JS puro)</title>
+    <!--
+        <title> define el texto que aparece en la pestaña del navegador.
+        No se ve dentro de la página, solo en la pestaña arriba.
+    -->
+
     <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; }
+        /*
+            Todo lo que está dentro de <style> son instrucciones de diseño (CSS).
+            CSS = Cascading Style Sheets (Hojas de Estilo en Cascada).
+            CSS le dice al navegador CÓMO mostrar los elementos: colores, tamaños, posiciones, etc.
+            Los comentarios en CSS se escriben entre /* y */
+        */
+
+        * {
+            /*
+                El asterisco (*) significa "seleccionar TODOS los elementos de la página".
+                Las instrucciones dentro de las llaves { } se aplican a todo.
+            */
+            box-sizing: border-box;
+            /*
+                Cambia cómo el navegador calcula el tamaño de los elementos.
+                Con border-box, el borde y el relleno quedan INCLUIDOS en el tamaño total.
+                Sin esto, los elementos podrían "salirse" de donde deberían estar.
+            */
+            margin: 0;
+            /*
+                margin es el espacio EXTERNO alrededor de un elemento (fuera del borde).
+                margin: 0 elimina cualquier espacio exterior que el navegador pone por defecto.
+            */
+            padding: 0;
+            /*
+                padding es el espacio INTERNO dentro de un elemento (entre el borde y el contenido).
+                padding: 0 elimina el relleno interior por defecto.
+            */
+        }
 
         body {
+            /*
+                body selecciona el elemento <body>, que es el "cuerpo" de la página
+                (todo lo que sí se ve en pantalla).
+            */
             font-family: Arial, sans-serif;
+            /*
+                font-family define el tipo de letra (fuente tipográfica).
+                Arial es la primera opción. Si Arial no está disponible,
+                el navegador usará cualquier fuente sans-serif del sistema.
+                sans-serif = letras sin "patitas" (como Arial o Helvetica).
+            */
             display: flex;
+            /*
+                display: flex activa el "modo flexbox".
+                Flexbox es un sistema de diseño que facilita alinear y distribuir elementos.
+                Con flex, los elementos hijos se pueden centrar fácilmente.
+            */
             flex-direction: column;
+            /*
+                Por defecto, flexbox pone los elementos en fila (horizontal).
+                column cambia la dirección: los elementos se apilan uno debajo del otro (vertical).
+            */
             align-items: center;
+            /*
+                En dirección column, align-items: center centra los elementos
+                horizontalmente (de izquierda a derecha).
+            */
             justify-content: center;
+            /*
+                justify-content: center centra los elementos
+                verticalmente (de arriba a abajo).
+                Combinado con align-items: center, todo queda centrado en la pantalla.
+            */
             min-height: 100vh;
+            /*
+                min-height define la altura mínima del elemento.
+                100vh = 100% de la altura visible de la ventana del navegador (viewport height).
+                Esto hace que el body ocupe al menos toda la pantalla,
+                aunque el contenido sea poco.
+            */
             padding: 20px;
+            /*
+                Agrega 20 píxeles de espacio interior en los cuatro lados del body.
+                Evita que el contenido quede pegado al borde de la pantalla.
+            */
             background-color: white;
+            /*
+                Define el color de fondo del body.
+                Empieza en blanco. JavaScript lo va a cambiar cuando el usuario
+                haga clic en el botón.
+            */
             color: black;
+            /*
+                Define el color del texto.
+                Empieza en negro. JavaScript también lo va a cambiar.
+            */
             transition: background-color 0.3s ease, color 0.3s ease;
+            /*
+                transition crea una animación suave cuando una propiedad cambia.
+                Aquí le decimos: cuando background-color o color cambien,
+                que el cambio tarde 0.3 segundos (300 milisegundos) con efecto "ease"
+                (empieza rápido, termina suave). Sin esto, el cambio sería instantáneo.
+            */
         }
 
         h1 {
+            /*
+                h1 selecciona todos los elementos <h1> de la página.
+                <h1> es el título más grande (heading 1).
+                Hay h1, h2, h3... hasta h6, donde h1 es el más grande.
+            */
             margin-bottom: 10px;
+            /*
+                Agrega 10 píxeles de espacio DEBAJO del título.
+                margin-bottom solo afecta el margen inferior.
+            */
             font-size: 1.8rem;
+            /*
+                font-size define el tamaño de la letra.
+                rem es una unidad relativa: 1rem = tamaño base del navegador (generalmente 16px).
+                1.8rem = 1.8 × 16px = 28.8px. Usar rem es buena práctica porque
+                respeta la configuración de accesibilidad del usuario.
+            */
         }
 
         p.subtitle {
+            /*
+                Selecciona elementos <p> (párrafo) que tengan la clase "subtitle".
+                Las clases se asignan con class="nombre" en el HTML.
+                El punto (.) indica que es una clase.
+            */
             margin-bottom: 30px;
+            /* 30 píxeles de espacio debajo del párrafo subtítulo. */
             font-size: 0.9rem;
+            /* Letra un poco más pequeña que el texto normal (0.9 × 16px = 14.4px). */
             opacity: 0.6;
+            /*
+                opacity controla la transparencia: 1 = totalmente visible, 0 = invisible.
+                0.6 = 60% de opacidad, hace que el texto se vea más tenue/grisáceo.
+            */
         }
 
         input[type="text"] {
+            /*
+                Selecciona elementos <input> que tengan el atributo type="text".
+                Los corchetes [ ] permiten seleccionar por atributo.
+                Solo afecta a los input de tipo texto, no a botones u otros inputs.
+            */
             width: 320px;
+            /* El ancho de la caja de texto será de 320 píxeles. */
             padding: 12px 14px;
+            /*
+                Relleno interior: 12px arriba y abajo, 14px a los costados.
+                Cuando padding tiene dos valores: primero vertical, luego horizontal.
+            */
             font-size: 16px;
+            /* Tamaño de la letra dentro de la caja de texto: 16 píxeles. */
             border: 2px solid #aaa;
+            /*
+                border define el borde del elemento.
+                2px = grosor del borde.
+                solid = línea sólida (continua).
+                #aaa = color gris claro en formato hexadecimal.
+                Los colores en hex van de #000000 (negro) a #ffffff (blanco).
+                #aaa es una forma corta de #aaaaaa.
+            */
             border-radius: 6px;
+            /*
+                border-radius redondea las esquinas del borde.
+                6px = cuántos píxeles de redondeo tienen las esquinas.
+            */
             margin-bottom: 20px;
+            /* 20 píxeles de espacio debajo de la caja de texto. */
             outline: none;
+            /*
+                Por defecto, cuando un input está seleccionado (tiene "foco"),
+                el navegador le dibuja un contorno azul.
+                outline: none elimina ese contorno automático.
+                Nosotros definimos nuestro propio estilo de foco abajo.
+            */
             background: inherit;
+            /*
+                inherit significa "heredar el valor del elemento padre".
+                El padre es body. Entonces el fondo del input va a ser
+                el mismo que el fondo del body. Así cuando el body cambie
+                de color, el input también cambia.
+            */
             color: inherit;
+            /*
+                Lo mismo para el color del texto: hereda el color del body.
+                Si el body pasa a tener texto blanco, el input también.
+            */
         }
 
         input[type="text"]:focus {
+            /*
+                :focus es una "pseudo-clase": aplica estilos cuando el elemento
+                está activo (el usuario hizo clic en él o lo seleccionó con Tab).
+            */
             border-color: #555;
+            /*
+                Cuando el input tiene foco, el borde cambia a gris oscuro (#555).
+                Así el usuario sabe visualmente dónde está escribiendo.
+            */
         }
 
         button {
+            /*
+                Selecciona todos los elementos <button> de la página.
+            */
             padding: 12px 28px;
+            /* Relleno interior: 12px arriba/abajo, 28px a los costados. */
             font-size: 16px;
+            /* Tamaño de letra del botón: 16 píxeles. */
             cursor: pointer;
+            /*
+                cursor define el ícono del cursor del mouse.
+                pointer muestra la "manito" cuando el mouse pasa sobre el botón.
+                Esto le indica al usuario que puede hacer clic.
+            */
             border: 2px solid #666;
+            /* Borde sólido de 2px en color gris medio (#666). */
             border-radius: 6px;
+            /* Esquinas redondeadas de 6px. */
             background-color: #e8e8e8;
+            /* Color de fondo del botón: gris muy claro. */
             color: #333;
+            /* Color del texto del botón: gris oscuro. */
         }
 
         button:hover {
+            /*
+                :hover aplica estilos cuando el mouse está encima del elemento,
+                sin necesidad de hacer clic.
+            */
             background-color: #d0d0d0;
+            /*
+                Cuando el mouse pasa sobre el botón, el fondo se pone un poco más oscuro.
+                Esto da "feedback" visual al usuario de que el botón es clickeable.
+            */
         }
+
     </style>
+    <!-- Fin del bloque de estilos CSS -->
+
 </head>
+<!-- Fin de la cabecera -->
+
 <body>
+    <!--
+        <body> contiene TODO lo que se muestra visualmente en el navegador.
+        Todo el contenido visible de la página va aquí adentro.
+    -->
+
     <h1>Sitio Simple</h1>
+    <!--
+        <h1> es el título principal de la página.
+        Los títulos van de <h1> (el más importante y grande) a <h6> (el más pequeño).
+    -->
+
     <p class="subtitle">Implementación 1 — HTML + JavaScript puro</p>
+    <!--
+        <p> es un párrafo de texto.
+        class="subtitle" le asigna la clase "subtitle" que definimos en el CSS arriba.
+        Las clases permiten darle estilos específicos a elementos concretos.
+    -->
 
     <input type="text" id="textInput" placeholder="Escribí tu texto y presioná Enter..." />
+    <!--
+        <input> crea un campo de entrada de datos.
+        type="text" lo convierte en una caja de texto donde el usuario puede escribir.
+        id="textInput" le da un identificador único. Usamos este id en JavaScript
+                       para "encontrar" este elemento y hacerlo interactivo.
+        placeholder="..." muestra un texto de ayuda en gris dentro de la caja,
+                          que desaparece automáticamente cuando el usuario empieza a escribir.
+        La barra al final ( /> ) cierra el elemento en sí mismo (no necesita </input>).
+    -->
+
     <button id="colorBtn">Cambiar Color</button>
+    <!--
+        <button> crea un botón clickeable.
+        id="colorBtn" le da un identificador único para usarlo desde JavaScript.
+        "Cambiar Color" es el texto que se muestra dentro del botón.
+        A diferencia de <input>, <button> sí necesita etiqueta de cierre </button>.
+    -->
 
     <script>
+        /*
+            Todo lo que está dentro de <script> es código JavaScript.
+            JavaScript es el lenguaje que hace que la página sea INTERACTIVA.
+            HTML define la estructura, CSS el diseño, JavaScript el comportamiento.
+            Los comentarios en JavaScript pueden ser:
+                - de una línea: // texto
+                - de varias líneas: /* texto */
+        */
+
+        /*
+            ============================================================
+            PARTE 1: DEFINIR LOS ESTADOS DE COLOR
+            ============================================================
+        */
+
         const colorStates = [
+            /*
+                const declara una CONSTANTE: una variable cuyo valor no cambia.
+                Una variable es como una "caja con nombre" donde guardamos información.
+                colorStates es el nombre que elegimos para esta variable.
+                El signo = asigna el valor a la variable.
+
+                Los corchetes [ ] crean un ARRAY (arreglo/lista).
+                Un array es una colección ordenada de elementos.
+                Cada elemento se separa con una coma.
+            */
             { background: 'white',     color: 'black' },
+            /*
+                Las llaves { } crean un OBJETO: una estructura con pares clave: valor.
+                background: 'white' significa que la propiedad "background" vale 'white'.
+                color: 'black' significa que la propiedad "color" vale 'black'.
+                Este es el estado 0 (los arrays empiezan desde 0, no desde 1).
+                Estado 0 = fondo blanco, texto negro.
+            */
             { background: 'black',     color: 'white' },
+            /* Estado 1 = fondo negro, texto blanco. */
             { background: 'lightblue', color: 'red'   }
+            /* Estado 2 = fondo celeste (lightblue), texto rojo. */
         ];
+        /*
+            Resumen: colorStates es una lista de 3 objetos.
+            Cada objeto describe un esquema de colores.
+            colorStates[0] = { background: 'white', color: 'black' }
+            colorStates[1] = { background: 'black', color: 'white' }
+            colorStates[2] = { background: 'lightblue', color: 'red' }
+        */
+
         let currentState = 0;
+        /*
+            let declara una VARIABLE: a diferencia de const, su valor SÍ puede cambiar.
+            currentState ("estado actual") guarda en qué estado de color estamos.
+            Empieza en 0, que corresponde a fondo blanco / texto negro.
+            Cuando el usuario haga clic, este número va a cambiar.
+        */
+
+
+        /*
+            ============================================================
+            PARTE 2: DETECTAR CUANDO EL USUARIO PRESIONA ENTER
+            ============================================================
+        */
 
         document.getElementById('textInput').addEventListener('keydown', function (e) {
+            /*
+                document es el objeto que representa toda la página HTML.
+                .getElementById('textInput') busca en la página el elemento
+                    cuyo id sea exactamente 'textInput' (nuestra caja de texto).
+                .addEventListener() le "agrega un oyente de eventos" al elemento.
+                    Un evento es algo que ocurre: un clic, una tecla presionada, etc.
+                'keydown' es el nombre del evento: se dispara CADA VEZ que el usuario
+                    presiona una tecla mientras la caja de texto está activa.
+                function (e) { ... } es la FUNCIÓN que se ejecuta cuando ocurre el evento.
+                    Una función es un bloque de código que hace algo.
+                    e (de "event") es el objeto evento: contiene información sobre
+                    qué pasó exactamente (qué tecla se presionó, dónde, etc.).
+            */
+
             if (e.key === 'Enter') {
+                /*
+                    if es una estructura condicional: "SI esto es verdad, hacé esto".
+                    e.key es la propiedad del evento que indica qué tecla se presionó.
+                    === es el operador de igualdad estricta en JavaScript.
+                        (== también compara, pero === es más preciso y seguro).
+                    'Enter' es el nombre que JavaScript le da a la tecla Enter/Intro.
+
+                    Entonces: SI la tecla presionada es Enter, ejecutar lo de adentro.
+                */
                 alert(this.value);
+                /*
+                    alert() muestra una ventana emergente (popup) con un mensaje.
+                    El mensaje que muestra es el valor que le pasemos entre paréntesis.
+                    this se refiere al elemento que recibió el evento, o sea la caja de texto.
+                    .value es la propiedad que contiene el texto escrito en la caja.
+                    Por lo tanto: alert(this.value) muestra en un popup el texto escrito.
+                */
             }
         });
+        /*
+            Cierre del addEventListener: el punto y coma ; termina la instrucción.
+            En JavaScript, el punto y coma indica el fin de una sentencia.
+        */
+
+
+        /*
+            ============================================================
+            PARTE 3: CAMBIAR EL COLOR AL HACER CLIC EN EL BOTÓN
+            ============================================================
+        */
 
         document.getElementById('colorBtn').addEventListener('click', function () {
+            /*
+                Mismo mecanismo que antes:
+                document.getElementById('colorBtn') encuentra el botón por su id.
+                .addEventListener('click', ...) escucha el evento 'click'.
+                'click' se dispara cuando el usuario hace clic con el mouse.
+                function () { ... } es el código que se ejecuta al hacer clic.
+                Esta función no necesita el parámetro (e) porque no usamos info del evento.
+            */
+
             currentState = (currentState + 1) % colorStates.length;
+            /*
+                Esta línea avanza al siguiente estado de color. Analicemos paso a paso:
+
+                currentState + 1:
+                    Suma 1 al estado actual. Si estábamos en 0, pasa a 1.
+                    Si estábamos en 1, pasa a 2. Si estábamos en 2, pasaría a 3...
+
+                colorStates.length:
+                    .length es una propiedad de los arrays que dice cuántos elementos tienen.
+                    colorStates tiene 3 elementos, entonces colorStates.length = 3.
+
+                % (operador módulo):
+                    El % calcula el RESTO de una división.
+                    3 % 3 = 0 (porque 3 / 3 = 1 con resto 0)
+                    Esto hace que al llegar a 3, vuelva a 0. Es como un "ciclo circular".
+                    Ejemplo:
+                        Clic 1: (0 + 1) % 3 = 1  → estado 1 (negro/blanco)
+                        Clic 2: (1 + 1) % 3 = 2  → estado 2 (celeste/rojo)
+                        Clic 3: (2 + 1) % 3 = 0  → estado 0 (blanco/negro) ← vuelve al inicio
+                        Clic 4: (0 + 1) % 3 = 1  → estado 1 (negro/blanco)  ... y así
+
+                = asigna el resultado calculado de vuelta a currentState.
+            */
+
             const { background, color } = colorStates[currentState];
+            /*
+                colorStates[currentState] accede al objeto del estado actual.
+                Si currentState es 1, accede a { background: 'black', color: 'white' }.
+
+                const { background, color } = ... es "desestructuración":
+                    Extrae las propiedades background y color del objeto
+                    y las guarda en variables con esos mismos nombres.
+                    Es una forma corta de escribir:
+                        const background = colorStates[currentState].background;
+                        const color = colorStates[currentState].color;
+            */
+
             document.body.style.backgroundColor = background;
+            /*
+                document.body accede al elemento <body> de la página.
+                .style es el objeto que contiene los estilos CSS del elemento.
+                .backgroundColor es la propiedad CSS de color de fondo.
+                    (Nota: en CSS es "background-color" con guión,
+                     pero en JavaScript el guión no se puede usar en nombres,
+                     entonces se escribe en "camelCase": backgroundColor).
+                = background asigna el nuevo color (el que viene del objeto del estado actual).
+                Resultado: el fondo de la página cambia al nuevo color.
+            */
+
             document.body.style.color = color;
+            /*
+                Igual que arriba, pero para el color del texto.
+                .color es la propiedad CSS que controla el color de la letra.
+                Así tanto el fondo como el texto cambian al mismo tiempo.
+            */
         });
+        /* Fin del addEventListener del botón. */
+
     </script>
+    <!--
+        </script> cierra el bloque de código JavaScript.
+        Cualquier cosa después de esta etiqueta ya no es JavaScript.
+    -->
+
 </body>
+<!-- </body> cierra el cuerpo de la página. -->
+
 </html>
+<!-- </html> cierra el documento. Siempre es la última línea. -->
